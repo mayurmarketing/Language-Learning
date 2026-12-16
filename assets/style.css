@@ -115,6 +115,7 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outlin
 ul.list{list-style:none;margin:0;padding:8px 0 0}
 ul.list li{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
 ul.list .txt{flex:1;min-width:0}
+.rom.fem{color:var(--accent);opacity:.9;font-size:.92em;margin-top:2px}
 ul.list .m{font-family:var(--script-font);font-size:1.45rem;font-weight:600;line-height:1.35;word-break:break-word}
 ul.list .s{font-size:.82rem;color:var(--muted);margin-top:4px;word-break:break-word}
 .mini{
