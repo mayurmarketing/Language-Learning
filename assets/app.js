@@ -77,6 +77,7 @@
           main: it.t !== undefined ? it.t : it.w,
           sub: it.r !== undefined ? it.r : (it.ipa || ''),
           en: it.e || '',
+          f: it.f || '',
           tip: it.tip || g.tip || ''
         });
       });
