@@ -132,6 +132,7 @@
     var it = items[v[idx]];
     var html = '<div class="topic">' + esc(it.topic) + '</div><div class="script">' + esc(it.main) + '</div>';
     if (it.sub) html += '<div class="rom">' + esc(it.sub) + '</div>';
+    if (it.f) html += '<div class="rom fem">♀ ' + esc(it.f) + '</div>';
     if (it.en) html += '<div class="en">' + esc(it.en) + '</div>';
     if (it.tip) html += '<div class="tip">' + esc(it.tip) + '</div>';
     box.innerHTML = html;
