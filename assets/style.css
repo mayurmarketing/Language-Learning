@@ -28,6 +28,7 @@ body.lang-kannada,.lang-kannada{--accent:#d9a441;--script-font:"Kannada Display"
 body.lang-telugu,.lang-telugu{--accent:#4fa98c;--script-font:"Telugu Display"}
 body.lang-marathi,.lang-marathi{--accent:#c86ba6;--script-font:"Devanagari Display"}
 body.lang-gujarati,.lang-gujarati{--accent:#6e9ee0;--script-font:"Gujarati Display"}
+body.lang-accent,.lang-accent{--accent:#8fbf6a;--script-font:"Text Grotesk"}
 
 /* top bar */
 .top{
