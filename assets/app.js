@@ -103,9 +103,12 @@
   function countKind() { var n = 0; items.forEach(function (it) { if (it.kind === kind) n++; }); return n; }
 
   function renderStats() {
-    var el = $('stats');
-    if (!el) return;
-    el.innerHTML = '<span><b>' + countLearned() + '</b> of ' + countKind() + ' learned</span><span><b>' + streak() + '</b> day streak</span>';
+    var l = $('learnedN'), t = $('totalN'), st = $('streakN'), bar = $('bar');
+    var n = countLearned(), total = countKind();
+    if (l) l.textContent = n;
+    if (t) t.textContent = total;
+    if (st) st.textContent = streak();
+    if (bar) bar.style.width = (total ? Math.round((n / total) * 100) : 0) + '%';
   }
   function renderTopics() {
     var sel = $('topic');
@@ -127,11 +130,12 @@
     if (!v.length) { box.innerHTML = '<div class="empty">Nothing here. Change the filter.</div>'; $('counter').textContent = ''; return; }
     if (idx >= v.length) idx = 0;
     var it = items[v[idx]];
-    var html = '<div class="topic">' + esc(it.topic) + '</div><div class="main">' + esc(it.main) + '</div>';
-    if (it.sub) html += '<div class="sub">' + esc(it.sub) + '</div>';
+    var html = '<div class="topic">' + esc(it.topic) + '</div><div class="script">' + esc(it.main) + '</div>';
+    if (it.sub) html += '<div class="rom">' + esc(it.sub) + '</div>';
     if (it.en) html += '<div class="en">' + esc(it.en) + '</div>';
     if (it.tip) html += '<div class="tip">' + esc(it.tip) + '</div>';
     box.innerHTML = html;
+    box.classList.remove('anim'); void box.offsetWidth; box.classList.add('anim');
     $('counter').textContent = (idx + 1) + ' / ' + v.length;
     var lb = $('learnBtn');
     var on = !!state.learned[v[idx]];
@@ -219,8 +223,15 @@
     if (learn) learn.addEventListener('click', function () {
       var v = view(); if (!v.length) return;
       var i = v[Math.min(idx, v.length - 1)];
-      if (state.learned[i]) { delete state.learned[i]; } else { state.learned[i] = 1; touchDay(); }
-      save(); renderCard(); renderStats(); if (status !== 'all') { renderList(true); }
+      var wasOn = !!state.learned[i];
+      if (wasOn) { delete state.learned[i]; } else { state.learned[i] = 1; touchDay(); }
+      save(); renderStats();
+      if (!wasOn) {
+        var v2 = view();
+        if (v2.length > 1) { idx = (Math.min(idx, v2.length - 1) + 1) % v2.length; }
+        setTimeout(function () { renderCard(); }, 180);
+        if (status !== 'all') { renderList(true); }
+      } else { renderCard(); if (status !== 'all') { renderList(true); } }
     });
     var prev = $('prevBtn');
     if (prev) prev.addEventListener('click', function () { var v = view(); if (!v.length) return; idx = (Math.min(idx, v.length - 1) - 1 + v.length) % v.length; renderCard(); });
