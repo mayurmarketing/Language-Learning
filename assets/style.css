@@ -23,11 +23,11 @@ h1,h2{margin:0;font-weight:600;letter-spacing:-.02em}
 .wrap{max-width:660px;margin:0 auto;padding:0 22px}
 
 /* language accents */
-body.lang-tamil{--accent:#e2683f;--script-font:"Tamil Display"}
-body.lang-kannada{--accent:#d9a441;--script-font:"Kannada Display"}
-body.lang-telugu{--accent:#4fa98c;--script-font:"Telugu Display"}
-body.lang-marathi{--accent:#c86ba6;--script-font:"Devanagari Display"}
-body.lang-gujarati{--accent:#6e9ee0;--script-font:"Gujarati Display"}
+body.lang-tamil,.lang-tamil{--accent:#e2683f;--script-font:"Tamil Display"}
+body.lang-kannada,.lang-kannada{--accent:#d9a441;--script-font:"Kannada Display"}
+body.lang-telugu,.lang-telugu{--accent:#4fa98c;--script-font:"Telugu Display"}
+body.lang-marathi,.lang-marathi{--accent:#c86ba6;--script-font:"Devanagari Display"}
+body.lang-gujarati,.lang-gujarati{--accent:#6e9ee0;--script-font:"Gujarati Display"}
 
 /* top bar */
 .top{
